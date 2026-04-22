@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback EcoSmart Box - Marmita Inteligente</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-eco: #10b981;
+            --primary-dark: #064e3b;
+            --bg-dark: #020617;
+            --surface: #0f172a;
+        }
+
+        body { 
+            background-color: var(--bg-dark); 
+            font-family: 'DM Sans', sans-serif; 
+            color: #ecfdf5; 
+            margin: 0;
+        }
+
+        h1 { font-family: 'Playfair Display', serif; color: var(--primary-eco); }
+
+        .header-eco { 
+            background: var(--primary-dark); 
+            border-bottom: 2px solid #065f46; 
+            padding: 1.5rem; 
+        }
+
+        .tab-nav { 
+            background: var(--bg-dark); 
+            border-bottom: 1px solid #1e293b; 
+            display: flex; 
+            padding: 0 1rem; 
+            gap: 1.5rem; 
+        }
+
+        .tab-btn { 
+            padding: 1rem 0.5rem; 
+            font-size: 0.85rem; 
+            color: #64748b; 
+            transition: 0.3s; 
+            border-bottom: 2px solid transparent;
+        }
+
+        .tab-btn.active { 
+            color: var(--primary-eco); 
+            border-bottom-color: var(--primary-eco); 
+            font-weight: bold; 
+        }
+
+        .form-group label { 
+            font-size: 0.75rem; 
+            color: #a7f3d0; 
+            margin-bottom: 0.6rem; 
+            display: block; 
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+        }
+
+        input, textarea, select { 
+            background: var(--surface); 
+            border: 1px solid #1e293b; 
+            color: white; 
+            border-radius: 12px; 
+            padding: 0.8rem 1rem; 
+            width: 100%; 
+            transition: 0.3s;
+            font-size: 0.9rem;
+        }
+
+        input:focus, textarea:focus, select:focus { border-color: var(--primary-eco); outline: none; }
+
+        .btn-type { 
+            background: var(--surface); 
+            border: 1px solid #1e293b; 
+            padding: 10px; 
+            border-radius: 14px; 
+            color: #94a3b8; 
+            font-size: 0.7rem; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            transition: 0.3s;
+        }
+
+        .btn-type.active { 
+            background: var(--primary-eco); 
+            color: var(--bg-dark); 
+            font-weight: bold; 
+        }
+
+        .nps-grid { 
+            display: flex; 
+            flex-wrap: wrap; 
+            gap: 5px; 
+            justify-content: center; 
+            background: var(--surface); 
+            padding: 1rem; 
+            border-radius: 12px; 
+        }
+
+        .nps-btn { 
+            width: 32px; 
+            height: 32px; 
+            border: 1px solid #334155; 
+            border-radius: 8px; 
+            font-size: 0.75rem; 
+        }
+
+        .nps-btn.active { 
+            background: var(--primary-eco); 
+            color: var(--bg-dark); 
+            font-weight: bold; 
+        }
+
+        .btn-eco-submit { 
+            background: linear-gradient(135deg, #10b981, #059669); 
+            color: var(--bg-dark); 
+            font-weight: 700; 
+            width: 100%; 
+            padding: 1.1rem; 
+            border-radius: 14px; 
+            margin-top: 1.5rem;
+        }
+
+        .stat-card { 
+            background: var(--surface); 
+            border: 1px solid #1e293b; 
+            padding: 1rem; 
+            border-radius: 16px; 
+            text-align: center; 
+        }
+
+        .fade-in { animation: fadeIn 0.4s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+        .hidden { display: none; }
+    </style>
+</head>
+<body class="h-full">
+
+    <div id="app" class="min-h-screen flex flex-col">
+        <header class="header-eco flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-[#10b981] rounded-xl flex items-center justify-center">
+                    <i data-lucide="leaf" class="w-6 h-6 text-[#064e3b]"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold">EcoSmart Box</h1>
+                    <p class="text-[10px] uppercase tracking-widest text-[#a7f3d0]">Marmita Inteligente</p>
+                </div>
+            </div>
+            <i data-lucide="award" class="w-5 h-5 text-[#10b981]"></i>
+        </header>
+
+        <nav class="tab-nav">
+            <button id="btn-tab-form" onclick="switchTab('form')" class="tab-btn active">Avaliar</button>
+            <button id="btn-tab-results" onclick="switchTab('results')" class="tab-btn">Resultados</button>
+        </nav>
+
+        <main id="view-form" class="max-w-lg mx-auto p-6 w-full fade-in">
+            <form id="survey-form" onsubmit="saveFeedback(event)" class="space-y-6">
+                
+                <div>
+                    <label class="block text-xs font-bold uppercase mb-2 text-[#a7f3d0]">Seu Nome</label>
+                    <input type="text" id="name" required placeholder="Digite aqui...">
+                </div>
+
+                <div class="space-y-4 p-4 bg-[#0f172a] rounded-2xl border border-[#1e293b]">
+                    <h3 class="text-xs font-bold text-emerald-400 uppercase tracking-widest mb-2">Desempenho da Marmita</h3>
+                    
+                    <div class="form-group">
+                        <label>A vedação evitou vazamentos?</label>
+                        <select id="q-leak" required>
+                            <option value="">Selecione...</option>
+                            <option value="Excelente">Sim, totalmente segura</option>
+                            <option value="Bom">Bom, mas tive receio</option>
+                            <option value="Regular">Vazou um pouco</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>O aquecimento foi uniforme?</label>
+                        <select id="q-heat" required>
+                            <option value="">Selecione...</option>
+                            <option value="Sim">Sim, aqueceu por igual</option>
+                            <option value="Não">Não, algumas partes ficaram frias</option>
+                            <option value="Rápido">Aqueceu mais rápido que o esperado</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Facilidade de limpeza</label>
+                        <select id="q-clean" required>
+                            <option value="">Selecione...</option>
+                            <option value="Muito Fácil">Muito fácil (não pegou cheiro)</option>
+                            <option value="Fácil">Fácil, limpeza comum</option>
+                            <option value="Difícil">Difícil de remover resíduos</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Nota Geral de Satisfação (0-10)</label>
+                    <div id="nps-container" class="nps-grid"></div>
+                </div>
+
+                <div class="form-group">
+                    <label>Como a EcoSmart mudou sua rotina?</label>
+                    <textarea id="message" rows="3" required placeholder="Conte-nos sua experiência..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-eco-submit flex items-center justify-center gap-2">
+                    <i data-lucide="check-circle" class="w-5 h-5"></i> Finalizar Feedback
+                </button>
+            </form>
+        </main>
+
+        <section id="view-results" class="max-w-xl mx-auto p-6 w-full hidden fade-in">
+            <div class="grid grid-cols-2 gap-3 mb-6">
+                <div class="stat-card">
+                    <h3 id="res-total">0</h3>
+                    <span>Avaliações</span>
+                </div>
+                <div class="stat-card">
+                    <h3 id="res-avg">0.0</h3>
+                    <span>Nota Média</span>
+                </div>
+            </div>
+            <div id="results-list" class="space-y-4"></div>
+        </section>
+    </div>
+
+    <script>
+        let currentScore = null;
+        let feedbacks = JSON.parse(localStorage.getItem('marmitaProFeedbacks')) || [];
+
+        lucide.createIcons();
+
+        const npsContainer = document.getElementById('nps-container');
+        for (let i = 0; i <= 10; i++) {
+            const btn = document.createElement('button');
+            btn.type = 'button'; btn.innerText = i; btn.className = 'nps-btn';
+            btn.onclick = () => {
+                document.querySelectorAll('.nps-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active'); currentScore = i;
+            };
+            npsContainer.appendChild(btn);
+        }
+
+        function switchTab(tab) {
+            document.getElementById('view-form').classList.toggle('hidden', tab !== 'form');
+            document.getElementById('view-results').classList.toggle('hidden', tab !== 'results');
+            document.getElementById('btn-tab-form').classList.toggle('active', tab === 'form');
+            document.getElementById('btn-tab-results').classList.toggle('active', tab === 'results');
+            if (tab === 'results') renderResults();
+        }
+
+        function saveFeedback(e) {
+            e.preventDefault();
+            if (currentScore === null) return alert("Por favor, selecione uma nota de 0 a 10.");
+
+            const data = {
+                name: document.getElementById('name').value,
+                leak: document.getElementById('q-leak').value,
+                heat: document.getElementById('q-heat').value,
+                clean: document.getElementById('q-clean').value,
+                score: currentScore,
+                message: document.getElementById('message').value,
+                date: new Date().toLocaleDateString('pt-BR')
+            };
+
+            feedbacks.push(data);
+            localStorage.setItem('marmitaProFeedbacks', JSON.stringify(feedbacks));
+            alert("🌱 Feedback enviado! Obrigado por ajudar a EcoSmart Box!");
+            location.reload();
+        }
+
+        function renderResults() {
+            const list = document.getElementById('results-list');
+            list.innerHTML = feedbacks.length ? '' : '<p class="text-center text-slate-500 py-10">Ainda não há dados.</p>';
+            let sum = 0;
+            feedbacks.slice().reverse().forEach(f => {
+                sum += f.score;
+                list.innerHTML += `
+                    <div class="bg-[#0f172a] p-4 rounded-xl border border-[#1e293b]">
+                        <div class="flex justify-between mb-2 text-[10px] text-emerald-400 font-bold">
+                            <span>${f.date}</span>
+                            <span>NOTA: ${f.score}</span>
+                        </div>
+                        <h4 class="font-bold text-white mb-2">${f.name}</h4>
+                        <div class="grid grid-cols-3 gap-1 mb-3">
+                            <div class="bg-[#020617] p-1.5 rounded text-[8px] text-slate-400">💧 VEDAÇÃO: <br><b class="text-white">${f.leak}</b></div>
+                            <div class="bg-[#020617] p-1.5 rounded text-[8px] text-slate-400">🔥 CALOR: <br><b class="text-white">${f.heat}</b></div>
+                            <div class="bg-[#020617] p-1.5 rounded text-[8px] text-slate-400">🧼 LIMPEZA: <br><b class="text-white">${f.clean}</b></div>
+                        </div>
+                        <p class="text-xs text-slate-400 italic">"${f.message}"</p>
+                    </div>
+                `;
+            });
+            document.getElementById('res-total').innerText = feedbacks.length;
+            document.getElementById('res-avg').innerText = feedbacks.length ? (sum / feedbacks.length).toFixed(1) : "0.0";
+        }
+    </script>
+</body>
+</html>
